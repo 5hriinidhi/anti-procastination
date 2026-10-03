@@ -1,0 +1,46 @@
+/* Hide distractions in the session tab. */
+html.sl-locked ytd-watch-flexy #secondary,
+html.sl-locked ytd-watch-flexy #comments,
+html.sl-locked ytd-watch-flexy #related,
+html.sl-locked ytd-merch-shelf-renderer,
+html.sl-locked .ytp-endscreen-content,
+html.sl-locked .ytp-ce-element,
+html.sl-locked .ytp-autonav-endscreen,
+html.sl-locked .ytp-next-button {
+  display: none !important;
+}
+
+#sl-pill {
+  --sl-progress: 0%;
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font: 600 13px/1.2 system-ui, sans-serif;
+  color: #fff;
+  background: linear-gradient(90deg, #2563eb var(--sl-progress), #1f2937 var(--sl-progress));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+html:not(.sl-locked) #sl-pill { display: none; }
+
+#sl-toast {
+  position: fixed;
+  left: 50%;
+  top: 72px;
+  transform: translate(-50%, -12px);
+  z-index: 2147483647;
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 12px 18px;
+  border-radius: 10px;
+  font: 500 14px/1.4 system-ui, sans-serif;
+  color: #fff;
+  background: #111827;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+#sl-toast.sl-show { opacity: 1; transform: translate(-50%, 0); }

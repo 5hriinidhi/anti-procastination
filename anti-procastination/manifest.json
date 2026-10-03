@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Study Lock",
+  "version": "1.0.0",
+  "description": "Locks Brave to one approved YouTube video until you've actually watched it.",
+  "permissions": ["tabs", "storage", "alarms", "idle"],
+  "host_permissions": ["https://www.youtube.com/*", "https://youtube.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["shared.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Study Lock" },
+  "options_page": "options.html"
+}

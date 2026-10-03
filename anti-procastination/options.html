@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Lock settings</title>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <main>
+    <h1>Study Lock</h1>
+    <p class="muted">Only videos from these channels and playlists can be used for a study session.</p>
+
+    <div id="setup" class="card banner hidden">
+      <p><strong>Setup mode.</strong> Anything you add now is approved straight away, and the 10-minute timer is off.</p>
+      <p class="small muted">After you finish setup, new additions take 24 hours before they can be used. Removals always apply immediately. You can't switch back to setup mode.</p>
+      <div class="row">
+        <button id="finish" class="primary">Finish setup</button>
+        <span id="finishConfirm" class="small hidden">Sure? <button id="finishYes" class="primary">Yes, turn it on</button></span>
+      </div>
+    </div>
+
+    <h2>Add a channel or playlist</h2>
+    <div class="card">
+      <form id="add" class="row">
+        <input type="text" id="input" placeholder="Channel link, @handle, playlist link, or a video link (adds its channel)" autocomplete="off">
+        <button class="primary" type="submit">Add</button>
+      </form>
+      <p id="addMsg" class="small" style="margin:8px 0 0"></p>
+    </div>
+
+    <h2>Approved</h2>
+    <div id="approved" class="list"></div>
+
+    <h2>Completed sessions</h2>
+    <div id="history" class="list"></div>
+
+    <h2>Emergency exits</h2>
+    <div id="exits" class="list"></div>
+  </main>
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

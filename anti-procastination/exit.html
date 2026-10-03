@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergency exit</title>
+  <link rel="stylesheet" href="pages.css">
+  <style>
+    main { max-width: 720px; }
+    .step { margin-top: 20px; }
+    .passage { user-select: none; -webkit-user-select: none; font-size: 16px; line-height: 1.7; }
+    .passage .done { color: var(--ok); }
+    .clock { font-size: 48px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Emergency exit</h1>
+    <p class="muted">This is meant to be slow. Use it for real emergencies only. If you just want a break, step away from the screen and leave the session running.</p>
+    <div id="blocked" class="card banner danger hidden"></div>
+
+    <div id="steps" class="hidden">
+      <p id="quota" class="small muted"></p>
+
+      <div id="s1" class="card step">
+        <h2 style="margin-top:0">1 of 4 · Why do you need to leave?</h2>
+        <p class="small muted">At least <span id="minChars"></span> characters, typed (pasting is blocked). This gets saved in your history.</p>
+        <textarea id="reason" autocomplete="off" spellcheck="false"></textarea>
+        <div class="row" style="justify-content:space-between;margin-top:8px">
+          <span id="reasonCount" class="small muted"></span>
+          <button id="next1" class="primary" disabled>Continue</button>
+        </div>
+      </div>
+
+      <div id="s2" class="card step hidden">
+        <h2 style="margin-top:0">2 of 4 · Type this exactly</h2>
+        <p class="small muted">One wrong character and you start over from the beginning.</p>
+        <p id="passage" class="passage"></p>
+        <textarea id="typing" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+        <p id="typingMsg" class="small" style="margin-top:8px"></p>
+      </div>
+
+      <div id="s3" class="card step hidden">
+        <h2 style="margin-top:0">3 of 4 · Wait</h2>
+        <p class="small muted">Keep this tab open and focused. If you switch tabs, switch apps or minimise Brave, the countdown starts again from the beginning.</p>
+        <div id="clock" class="clock"></div>
+        <p id="clockMsg" class="small"></p>
+      </div>
+
+      <div id="s4" class="card step hidden">
+        <h2 style="margin-top:0">4 of 4 · Confirm</h2>
+        <p>Type: <strong id="confirmText" class="passage"></strong></p>
+        <input type="text" id="confirm" autocomplete="off" spellcheck="false">
+        <div class="row" style="justify-content:flex-end;margin-top:12px">
+          <button id="doExit" class="danger" disabled>End the session</button>
+        </div>
+        <p id="exitMsg" class="small"></p>
+      </div>
+    </div>
+  </main>
+  <script src="shared.js"></script>
+  <script src="exit.js"></script>
+</body>
+</html>
